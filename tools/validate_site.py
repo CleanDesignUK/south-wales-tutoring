@@ -53,7 +53,8 @@ for j in ROOT.rglob('*.json'):
 try:
     tutors=json.loads((ROOT/'data/tutors.json').read_text())['tutors']
     if any(t.get('name','').lower() in ('howard','mahima') for t in tutors):ERRORS.append('Former tutors included in public directory data')
-    if len(tutors)!=37:ERRORS.append(f'Expected 37 tutor cards, found {len(tutors)}')
+    if len(tutors)!=36:ERRORS.append(f'Expected 36 tutor cards, found {len(tutors)}')
+    if any(t.get('name','').strip().lower()=='ffion' for t in tutors):ERRORS.append('Removed tutor Ffion still present in tutor data')
     zainab=[t for t in tutors if t.get('name')=='Zainab']
     if len(zainab)!=1 or zainab[0].get('publishedStartingRateGBP')!=28:
         ERRORS.append('Zainab must be listed at £28/hr')
@@ -61,6 +62,9 @@ try:
     if 'data-name="muskan"' not in homepage or 'data-name="zainab"' in homepage:
         ERRORS.append('Homepage tutor showcase must feature Muskan instead of Zainab')
     directory=(ROOT/'our-tutors.html').read_text(encoding='utf-8')
+    if 'data-name="ffion"' in directory or 'Ffion' in directory:ERRORS.append('Removed tutor Ffion still appears in directory')
+    if directory.count('data-tutor-card=""')!=36:ERRORS.append('Directory card count does not match 36 tutors')
+    if 'Browse all 36 tutors' not in directory:ERRORS.append('Directory intro has inaccurate tutor count')
     zainab_card=re.search(r'data-name="zainab"[\s\S]*?</article>', directory)
     if not zainab_card or 'From £28/hr' not in zainab_card.group(0):
         ERRORS.append('Tutor directory must show Zainab at £28/hr')
