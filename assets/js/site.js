@@ -30,10 +30,18 @@
     const tutor=clean(params.get('tutor'));
     const hint=clean(params.get('subject')||params.get('enquiry_subject'));
     const level=clean(params.get('level'));
-    if(tutor){const ta=form.elements.namedItem('message');if(ta&&!ta.value){ta.placeholder=`I'd like to enquire about ${tutor}. For example: Year 10 GCSE Maths Higher Tier WJEC tutoring in Welsh medium.`;}}
-    if((hint||level)&&!tutor){const ta=form.elements.namedItem('message');if(ta)ta.placeholder=`${hint?hint+' tutoring. ':''}${level?level+'. ':''}For example: Year 10 GCSE Maths Higher Tier WJEC tutoring in Welsh medium.`;}
-    if(knownArea && !tutor && !hint && !level) {
-      form.elements.namedItem('message').placeholder = 'For example, Year 11 in '+area+' looking for GCSE Maths help with algebra on Tuesday evenings.';
+    const focus = ['Welsh-medium','WJEC'].includes(params.get('focus')) ? params.get('focus') : '';
+    const choices = [tutor, level, hint, focus, knownArea && area].filter(Boolean);
+    if (choices.length && location.pathname.endsWith('/contact.html')) {
+      const selection = document.createElement('div');
+      selection.className = 'resource-inline mb-3';
+      selection.textContent = 'Enquiring about ' + choices.join(' · ') + ' ';
+      const reset = document.createElement('a');
+      reset.href = './contact.html';
+      reset.textContent = 'Clear selection';
+      selection.append(reset);
+      form.elements.namedItem('name').closest('.row').before(selection);
+      form.elements.namedItem('message').placeholder = 'Tell us the year group, what you want to work on and when you are free.';
     }
     form.addEventListener('submit',async e=>{
       e.preventDefault();
@@ -47,6 +55,14 @@
       if(message.length<12){set('Please tell us a little about the student and tutoring needed.','error');return;}
       if(data.get('botcheck')||data.get('website')){set('Please contact us on WhatsApp.','error');return;}
       if(Date.now()-initial<900){set('Please check the details and try again.','error');return;}
+      // Include only a known site page, never the query string or an external referrer.
+      const source = location.pathname === '/contact.html' && document.referrer
+        ? new URL(document.referrer) : new URL(location.href);
+      if (source.origin === location.origin && (/^\/(?:areas\/|blog\/)?[a-z0-9-]+\.html$/.test(source.pathname) || source.pathname === '/')
+          && source.pathname !== '/safeguarding.html') {
+        data.set('enquiry_page', source.pathname);
+      }
+      if(focus)data.set("lesson_focus",focus);
       if(knownArea)data.set("requested_area",area);
       if(tutor)data.append('requested_tutor',tutor);
       if(hint)data.append('interest_subject',hint);

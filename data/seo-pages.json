@@ -171,5 +171,23 @@
     "description": "Thank you for contacting South Wales Tutoring. Our team will review your tutoring enquiry and reply about suitable online lesson options.",
     "service": "Online tutoring enquiries for South Wales",
     "noindex": true
+  },
+  "maths-tutor-cardiff.html": {
+    "title": "Maths Tutor Cardiff | Online GCSE & A-Level Maths",
+    "description": "Compare online Maths tutors for Cardiff, including WJEC GCSE Maths and Numeracy, Welsh-medium lessons and A-Level Maths. See hourly rates and request times.",
+    "service": "Online Maths tutors for Cardiff students",
+    "image": "assets/images/maths-study.webp"
+  },
+  "welsh-tutors.html": {
+    "title": "Welsh Tutors Online | Cardiff, Swansea & South Wales",
+    "description": "Find a Welsh tutor for GCSE or adult conversation, or study Maths through Welsh. Compare online tutors and rates for Cardiff, Swansea, Newport and beyond.",
+    "service": "Online Welsh tutors for children and adults",
+    "image": "assets/images/online-learning.webp"
+  },
+  "gcse-maths-skills-check.html": {
+    "title": "Free GCSE Maths Skills Check | 6 Questions with Solutions",
+    "description": "Try six GCSE Maths and Numeracy questions with worked answers. Identify topics to practise before a WJEC mock, from fractions to probability. No sign-up needed.",
+    "service": "GCSE Maths skills check",
+    "image": "assets/images/gcse-revision.webp"
   }
 }
