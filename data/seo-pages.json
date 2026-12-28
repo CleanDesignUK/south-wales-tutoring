@@ -189,5 +189,12 @@
     "description": "Try six GCSE Maths and Numeracy questions with worked answers. Identify topics to practise before a WJEC mock, from fractions to probability. No sign-up needed.",
     "service": "GCSE Maths skills check",
     "image": "assets/images/gcse-revision.webp"
+  },
+  "blog/wjec-january-2027-3310-3320-resit-guide.html": {
+    "title": "WJEC January 2027 Numeracy Resits: 3310 vs 3320",
+    "description": "Check WJEC January 2027 Numeracy resit dates, eligibility and paper codes. Understand the difference between legacy 3310, 3300 and the new 3320 Double Award.",
+    "service": "Online WJEC GCSE Maths and Numeracy resit tutoring",
+    "type": "BlogPosting",
+    "image": "assets/images/maths-study.webp"
   }
 }
