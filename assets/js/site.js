@@ -45,7 +45,7 @@
     }
     form.addEventListener('submit',async e=>{
       e.preventDefault();
-      if(!form.reportValidity())return;
+      if(button.disabled || !form.reportValidity())return;
       const data=new FormData(form),email=clean(data.get('email')),phone=clean(data.get('phone'));
       const name=clean(data.get('name')),message=clean(data.get('message'));
       const digits=phone.replace(/\D/g,'');
@@ -68,16 +68,18 @@
       if(hint)data.append('interest_subject',hint);
       if(level)data.append('interest_level',level);
       button.disabled=true;const old=button.innerHTML;button.textContent='Sending your enquiry…';set('Sending securely…');
+      const controller = new AbortController();
+      const timeout = setTimeout(() => controller.abort(), 20000);
       try{
-        const response=await fetch('https://api.web3forms.com/submit',{method:'POST',body:data,headers:{Accept:'application/json'}});
+        const response=await fetch('https://api.web3forms.com/submit',{method:'POST',signal:controller.signal,body:data,headers:{Accept:'application/json'}});
         let result;try{result=await response.json()}catch(_){result={};}
-        if(!response.ok||!result.success)throw new Error(result.message||'The message could not be sent.');
+        if(!response.ok||result?.success!==true)throw new Error(result?.message||'The message could not be sent.');
         set('Thank you! Our team will contact you shortly.','success');form.reset();
         measure('generate_lead', {form_location: form.id || 'contact_page'});
         if(window.Swal?.fire){await window.Swal.fire({icon:'success',title:'Thank you!',text:'Our team will contact you shortly.',confirmButtonText:'Great!',confirmButtonColor:'#070769',background:'#ffffff',color:'#070769'});}
         else{window.alert('Thank you! Our team will contact you shortly.');}
-      }catch(err){set('We could not send your enquiry. Please WhatsApp +44 7480 231362 or email southwales@nwttutoring.com.','error');}
-      finally{button.disabled=false;button.innerHTML=old;}
+      }catch(err){if(status?.dataset.status==='success')return;set('We could not confirm delivery. Please try again, WhatsApp +44 7480 231362 or email southwales@nwttutoring.com.','error');}
+      finally{clearTimeout(timeout);button.disabled=false;button.innerHTML=old;}
     });
   });
 })();
