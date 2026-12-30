@@ -196,5 +196,12 @@
     "service": "Online WJEC GCSE Maths and Numeracy resit tutoring",
     "type": "BlogPosting",
     "image": "assets/images/maths-study.webp"
+  },
+  "blog/choose-three-topics-gcse-mock-revision.html": {
+    "title": "What to Revise Before GCSE Maths Mocks | Three-Topic Plan",
+    "description": "Not sure what to revise for January GCSE Maths mocks? Use a short diagnostic, a priority table and two worked ratio problems to choose your first three topics.",
+    "service": "Online GCSE Maths mock preparation and revision tutoring",
+    "type": "BlogPosting",
+    "image": "assets/images/gcse-revision.webp"
   }
 }
