@@ -51,7 +51,7 @@
       const digits=phone.replace(/\D/g,'');
       if(name.length<2){set('Please enter your name.','error');return;}
       if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)){set('Please check your email address.','error');return;}
-      if(digits.length<8||digits.length>15){set('Please check your WhatsApp/phone number.','error');return;}
+      if(phone && (!/^[+\d().\s-]+$/.test(phone)||digits.length<8||digits.length>15)){set('Please check your WhatsApp/phone number.','error');return;}
       if(message.length<12){set('Please tell us a little about the student and tutoring needed.','error');return;}
       if(data.get('botcheck')||data.get('website')){set('Please contact us on WhatsApp.','error');return;}
       if(Date.now()-initial<900){set('Please check the details and try again.','error');return;}
