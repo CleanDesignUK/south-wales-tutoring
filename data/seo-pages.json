@@ -203,5 +203,12 @@
     "service": "Online GCSE Maths mock preparation and revision tutoring",
     "type": "BlogPosting",
     "image": "assets/images/gcse-revision.webp"
+  },
+  "blog/what-parents-should-send-online-gcse-tutoring-enquiry.html": {
+    "title": "GCSE Tutoring Enquiry Checklist for South Wales Parents",
+    "description": "Looking for online GCSE tutoring? Send the subject, WJEC qualification, tier, assessment date, learning needs and availability. Includes a ready-to-use message.",
+    "service": "Online GCSE tutoring and tutor matching",
+    "type": "BlogPosting",
+    "image": "assets/images/online-learning.webp"
   }
 }
