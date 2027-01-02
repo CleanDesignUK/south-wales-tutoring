@@ -210,5 +210,11 @@
     "service": "Online GCSE tutoring and tutor matching",
     "type": "BlogPosting",
     "image": "assets/images/online-learning.webp"
+  },
+  "home-education-gcse-maths.html": {
+    "title": "Home Education Maths Tutor | WJEC GCSE | South Wales Tutoring",
+    "description": "Ask about daytime GCSE Maths tutoring for home-educated learners across South Wales. Online one-to-one WJEC support from £23 an hour. Choose a topic and time.",
+    "service": "Online GCSE Maths tutoring for home-educated learners",
+    "image": "assets/images/learning-at-home.webp"
   }
 }
